@@ -181,7 +181,7 @@ logcat (flutter):
 11-29 10:22:25.526 I flutter : [API] GET /api/candidate/profile -> 200
 ```
 
-A app ligou-se diretamente ao URL público: o início de sessão do Candidato respondeu `200` e abriu o separador **Explorar**. É este o resultado que conta para a conta Candidato.
+A app ligou-se diretamente ao URL público: o início de sessão do Candidato respondeu `200` e abriu o separador **Explorar**. É este o resultado que conta para a conta Candidato. Depois do teste, o Executor voltou a ligar a análise de HTTPS do antivírus (confirmado com o mesmo `openssl s_client`, de novo com o emissor «Norton Web/Mail Shield Root»).
 
 | Captura                                                                                                                             | Conteúdo                                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

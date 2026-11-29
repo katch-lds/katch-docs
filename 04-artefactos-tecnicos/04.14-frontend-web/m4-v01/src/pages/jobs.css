@@ -1,0 +1,159 @@
+/* Ecrãs W09 a W15 do protótipo v02, sem deslocamento horizontal entre 1280 e 1920 píxeis (RNF012). */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recruiter-page button.primary,
+.dialog button.primary {
+  border-color: var(--cor-escura);
+  background: var(--cor-escura);
+  color: var(--cor-branco);
+}
+
+.tag.urgent {
+  margin-left: 8px;
+}
+
+.info-box {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  background: var(--cor-branco);
+}
+
+.job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.job-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.job-form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.job-form .form-field input:not([type='checkbox']),
+.job-form .form-field select,
+.job-form .form-field textarea {
+  padding: 8px;
+  border: 1px solid var(--cor-desativada);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.job-form textarea {
+  resize: vertical;
+}
+
+.job-form .form-field input[aria-invalid='true'],
+.job-form .form-field select[aria-invalid='true'],
+.job-form .form-field textarea[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice-list {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+}
+
+.choice-list[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.choice,
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.photos-box {
+  padding: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-branco);
+}
+
+.photos-box h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo,
+.photo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-secundaria);
+  font-size: 0.75rem;
+}
+
+.pending-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 120px;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.photo-errors {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.file-button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--cor-contorno);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.file-button input {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}

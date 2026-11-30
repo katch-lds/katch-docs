@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
-# Exporta os resultados da análise SonarQube de um frontend do Katch para ficheiros JSON e um resumo em Markdown
-# (I120, a partir do script do backend da I066).
+# Exporta os resultados da análise SonarQube do katch-backend para ficheiros JSON e um resumo em Markdown (I066).
 # A instância da pipeline é efémera: estes ficheiros, publicados como artefacto, são o registo da análise.
 #
 # Variáveis: SONAR_HOST_URL (por omissão http://localhost:9000), SONAR_TOKEN, SONAR_PROJECT_KEY (por omissão
-# katch-frontend-web) e SONAR_REPORT_DIR (por omissão sonarqube-report).
+# katch-backend) e SONAR_REPORT_DIR (por omissão sonarqube-report).
 set -euo pipefail
 
 HOST="${SONAR_HOST_URL:-http://localhost:9000}"
 TOKEN="${SONAR_TOKEN:?Defina SONAR_TOKEN.}"
-PROJECT="${SONAR_PROJECT_KEY:-katch-frontend-web}"
+PROJECT="${SONAR_PROJECT_KEY:-katch-backend}"
 OUT="${SONAR_REPORT_DIR:-sonarqube-report}"
 mkdir -p "${OUT}"
 
@@ -50,14 +49,14 @@ measure() {
   echo "| Item | Valor |"
   echo "| --- | --- |"
   echo "| Versão da instância | $(jq -r '.version' "${OUT}/instancia.json") |"
-  echo "| Quality Profiles | $(jq -r '[.profiles[] | "\(.languageName): \(.name)"] | join(", ")' "${OUT}/quality-profiles.json") |"
+  echo "| Quality Profile (C#) | $(jq -r '[.profiles[] | select(.language == "cs") | .name] | join(", ")' "${OUT}/quality-profiles.json") |"
   echo "| Estado do Quality Gate | **$(jq -r '.projectStatus.status' "${OUT}/quality-gate.json")** |"
   echo "| Linhas de código | $(measure ncloc) |"
-  echo "| Fiabilidade | $(rating "$(measure software_quality_reliability_rating)") |"
+  echo "| Fiabilidade | $(rating "$(measure software_quality_reliability_rating)") ($(measure software_quality_reliability_issues | jq -r '.total // .' 2>/dev/null || echo '?') problemas) |"
   echo "| Segurança | $(rating "$(measure software_quality_security_rating)") |"
   echo "| Manutenção | $(rating "$(measure software_quality_maintainability_rating)") (dívida técnica $(measure sqale_debt_ratio)%) |"
   echo "| Duplicação | $(measure duplicated_lines_density)% |"
-  echo "| Cobertura de linhas (testes unitários) | $(measure line_coverage)% |"
+  echo "| Cobertura de linhas (âmbito do QG-04) | $(measure line_coverage)% |"
   echo "| Security hotspots | $(jq -r '.paging.total' "${OUT}/hotspots.json") |"
   echo "| Problemas em aberto | $(jq 'length' "${OUT}/problemas.json") |"
   echo

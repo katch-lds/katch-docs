@@ -1,33 +1,36 @@
 # Publicação do backend no Railway — m4-v02
 
-| Campo | Valor |
-| --- | --- |
-| Projeto | Katch — LDS, LEI, 2026/2027, turma LEI3T2, grupo 11 |
-| Documento | `m4-publicacao-railway-v02.md` |
-| Versão publicada na m3 | `v0.3.0`, commit `3f4a070946035440e8ad9c746b83a7b904478881` |
-| Versão com as correções da I136 | Merge Commit `796f81e99ef9d955eab4d27095443accf821f171` na `main` (PR #47, 2026-11-23). Ainda não tem tag Git. A publicação no Railway com esta versão ainda não foi feita |
-| URL público | `https://katch-backend-production.up.railway.app` |
-| Issue | I119 (v01); I137 (v02) |
+| Campo                  | Valor                                                                                                                                                                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Projeto                | Katch — LDS, LEI, 2026/2027, turma LEI3T2, grupo 11                                                                                                                                                                                                                                                                 |
+| Documento              | `m4-publicacao-railway-v02.md`                                                                                                                                                                                                                                                                                      |
+| Versão publicada na m3 | `v0.3.0`, commit `3f4a070946035440e8ad9c746b83a7b904478881`                                                                                                                                                                                                                                                         |
+| Versão publicada na m4 | Merge Commit `796f81e99ef9d955eab4d27095443accf821f171` na `main` (PR #47, I136, 2026-11-23), que inclui as I130 (CORS) e I138 (DTOs). Sem tag Git: a versão identifica-se pelo commit                                                                                                                              |
+| Publicação m4          | Publicação `12fd118a-bbe5-4a95-b70b-8f448bbafdf7` (`SUCCESS`), criada em 2026-11-26 às 18:32:37 UTC; substituiu a `c0d66b84-91ec-4564-a46f-d1e494f73efb` (2026-11-12, m3 com o CORS da I130). Resultado na secção 5.1                                                                                               |
+| Estado considerado     | **2026-11-26 às 18:30 UTC** (igual à hora de Lisboa nesta data): a publicação e as verificações foram feitas com base no estado do projeto nesse momento (o commit acima era o topo da `main` do `katch-backend`). O projeto ainda vai ter ajustes: uma versão posterior repete este procedimento com o commit novo |
+| URL público            | `https://katch-backend-production.up.railway.app`                                                                                                                                                                                                                                                                   |
+| Issue                  | I119 (v01); I137 (v02); I085 (v02, dados reais da publicação)                                                                                                                                                                                                                                                       |
 
 ## Histórico de versões
 
-| Versão | Data | Alteração | Issue |
-| --- | --- | --- | --- |
-| v01 | 2026-11-04 | Primeira versão: procedimento de publicação no Railway. | I119 |
-| v01 (revisão) | 2026-11-05 | Imagens do Dockerfile fixadas por digest (M02), documentação da criação das contas de avaliação (M03) e nota sobre os avisos do log (M06). | I119 |
-| v02 | 2026-11-23 | Publicação do backend com as correções da I136: variáveis `ASPNETCORE_ENVIRONMENT=Production`, `Swagger__Enabled`, `ForwardedHeaders__Enabled` e `AllowedHosts`, e variáveis `Limits__*` opcionais; *Healthcheck Path* `/health/ready`; migration `AddLoginSecurity` aplicada antes da API (11 migrations); dados de demonstração (`03-seed-demo-data.sql`) fora do Railway; verificações novas (`/health`, `/health/ready`, `X-Correlation-Id`, colunas novas); aviso novo do log; limitação L-1 do Swagger. | I137 |
+| Versão        | Data       | Alteração                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Issue |
+| ------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| v01           | 2026-11-04 | Primeira versão: procedimento de publicação no Railway.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | I119  |
+| v01 (revisão) | 2026-11-05 | Imagens do Dockerfile fixadas por digest (M02), documentação da criação das contas de avaliação (M03) e nota sobre os avisos do log (M06).                                                                                                                                                                                                                                                                                                                                                                                  | I119  |
+| v02           | 2026-11-23 | Publicação do backend com as correções da I136: variáveis `ASPNETCORE_ENVIRONMENT=Production`, `Swagger__Enabled`, `ForwardedHeaders__Enabled` e `AllowedHosts`, e variáveis `Limits__*` opcionais; _Healthcheck Path_ `/health/ready`; migration `AddLoginSecurity` aplicada antes da API (11 migrations); dados de demonstração (`03-seed-demo-data.sql`) fora do Railway; verificações novas (`/health`, `/health/ready`, `X-Correlation-Id`, colunas novas); aviso novo do log; limitação L-1 do Swagger.               | I137  |
+| v02 (revisão) | 2026-11-26 | Dados reais da publicação m4 (secção 5.1): publicação `12fd118a`, commit `796f81e` sem tag, estado considerado às 18:30 UTC; passos 1 e 5 descritos como foram executados (clone por commit; SQL da migration gerado, ensaiado e aplicado, em vez de `dotnet ef database update`); cópia de segurança antes de alterar a base; resultado de cada verificação; avisos observados no arranque; reversão. Fecha, com os dados reais, o ponto da NC-034 relativo a este documento (publicação m4 feita fora do âmbito da I137). | I085  |
 
-Este documento descreve como o backend foi publicado e como repetir o procedimento. Não contém segredos: os valores sensíveis só existem nas variáveis do serviço no Railway. O procedimento é retomado em m4 no guia de deployment (I085). A versão v02 aplica-se tanto a uma publicação nova como à atualização de uma publicação da m3 (`v0.3.0`): no segundo caso, os passos 4 e 5 (variáveis e migration) fazem-se **antes** de publicar a versão nova.
+Este documento descreve como o backend foi publicado e como repetir o procedimento. Não contém segredos: os valores sensíveis só existem nas variáveis do serviço no Railway. O procedimento completo (preparação, configuração, publicação, validação, reversão e operação inicial) está no guia de deployment `m4-guia-deployment-v01.pdf` (I085), que foi seguido na publicação de 2026-11-26. A versão v02 aplica-se tanto a uma publicação nova como à atualização de uma publicação da m3 (`v0.3.0`): no segundo caso, os passos 4 e 5 (variáveis e migration) fazem-se **antes** de publicar a versão nova.
 
 ## 1. Estrutura no Railway
 
-| Conceito | Neste projeto |
-| --- | --- |
-| Projeto | `easygoing-freedom` (ambiente `production`, região US West) |
-| Serviço da API | `katch-backend`, construído a partir de um `Dockerfile` |
-| Serviço da base de dados | `Postgres` (imagem `postgres-ssl:18`, PostgreSQL 18.6) com volume |
-| Rede | A API liga-se à base por `postgres.railway.internal` (rede privada); a base não tem acesso público |
-| Domínio | `katch-backend-production.up.railway.app`, gerado pelo Railway, com HTTPS |
+| Conceito                 | Neste projeto                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| Projeto                  | `easygoing-freedom` (ambiente `production`, região US West)                                        |
+| Serviço da API           | `katch-backend`, construído a partir de um `Dockerfile`                                            |
+| Serviço da base de dados | `Postgres` (imagem `postgres-ssl:18`, PostgreSQL 18.6) com volume                                  |
+| Rede                     | A API liga-se à base por `postgres.railway.internal` (rede privada); a base não tem acesso público |
+| Domínio                  | `katch-backend-production.up.railway.app`, gerado pelo Railway, com HTTPS                          |
 
 ## 2. Pré-requisitos
 
@@ -37,109 +40,150 @@ Este documento descreve como o backend foi publicado e como repetir o procedimen
 
 ## 3. Passos
 
-1. **Obter a versão exata.** Clone limpo da tag da versão a publicar (na m3, `v0.3.0`; na m4, a tag que for criada sobre o commit `796f81e`, ou o próprio commit enquanto não houver tag), numa pasta com caminho curto:
+1. **Obter a versão exata.** Clone limpo da versão a publicar, numa pasta com caminho curto. Na m3 foi a tag `v0.3.0`; na m4 não há tag e usa-se o commit `796f81e` (foi o que se fez, em `C:\k85`):
 
    ```powershell
-   git clone --branch <tag> --depth 1 https://github.com/katch-lds/katch-backend.git C:\k119
-   git -C C:\k119 rev-parse HEAD     # tem de ser o commit registado para a tag (m3, v0.3.0: 3f4a070946035440e8ad9c746b83a7b904478881)
+   $commit = "796f81e99ef9d955eab4d27095443accf821f171"
+   git init C:\k85
+   git -C C:\k85 remote add origin https://github.com/katch-lds/katch-backend.git
+   git -C C:\k85 fetch --depth 1 origin $commit
+   git -C C:\k85 checkout --detach FETCH_HEAD
+   git -C C:\k85 rev-parse HEAD     # tem de ser igual a $commit (514 ficheiros versionados)
    ```
 
-2. **Acrescentar os ficheiros de build** à cópia (não ao repositório): `Dockerfile` e `.dockerignore` da pasta `m3-configuracao-publicacao-v01`. As imagens base estão fixadas pelo digest que o build de 2026-11-04 usou (SDK `sha256:de4fe90a…`, runtime `sha256:de0ee358…`), para a publicação ser repetível com as mesmas imagens. O repositório não tem Dockerfile, e o Railpack do Railway não reconhece a solução, que tem os `.csproj` em `src/`.
+   Se o grupo criar uma tag, em vez disto serve `git clone --branch <tag> --depth 1 …` e a confirmação do commit da tag (m3, `v0.3.0`: `3f4a070946035440e8ad9c746b83a7b904478881`).
+
+2. **Acrescentar os ficheiros de build** à cópia (não ao repositório): `Dockerfile` e `.dockerignore` da pasta `m3-configuracao-publicacao-v01` (os mesmos na m4; o `git status` da cópia só mostrou estes dois ficheiros novos). As imagens base estão fixadas pelo digest que o build de 2026-11-04 usou (SDK `sha256:de4fe90a…`, runtime `sha256:de0ee358…`), para a publicação ser repetível com as mesmas imagens. O repositório não tem Dockerfile, e o Railpack do Railway não reconhece a solução, que tem os `.csproj` em `src/`.
 3. **Criar o projeto** no Railway, com o serviço `katch-backend`, e **adicionar a base**: `railway add --database postgres`.
 4. **Definir as variáveis** do serviço `katch-backend` (nunca no repositório):
 
-   | Variável | Valor |
-   | --- | --- |
-   | `ConnectionStrings__Katch` | `Host=${{Postgres.PGHOST}};Port=${{Postgres.PGPORT}};Database=${{Postgres.PGDATABASE}};Username=${{Postgres.PGUSER}};Password=${{Postgres.PGPASSWORD}}` (referências ao serviço `Postgres`) |
-   | `Jwt__Secret` | valor aleatório com pelo menos 32 bytes, gerado na altura e escrito direto no Railway |
-   | `ASPNETCORE_ENVIRONMENT` | `Production` (sem página de exceções e com HSTS). Na m3 era `Development`, porque o Swagger só se ativava neste ambiente; com a I136 o Swagger depende de `Swagger__Enabled` |
-   | `Swagger__Enabled` | `true` enquanto as contas de avaliação usarem o Swagger; sem esta variável, o Swagger não é publicado, em qualquer ambiente |
+   | Variável                    | Valor                                                                                                                                                                                                                                                                     |
+   | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `ConnectionStrings__Katch`  | `Host=${{Postgres.PGHOST}};Port=${{Postgres.PGPORT}};Database=${{Postgres.PGDATABASE}};Username=${{Postgres.PGUSER}};Password=${{Postgres.PGPASSWORD}}` (referências ao serviço `Postgres`)                                                                               |
+   | `Jwt__Secret`               | valor aleatório com pelo menos 32 bytes, gerado na altura e escrito direto no Railway                                                                                                                                                                                     |
+   | `ASPNETCORE_ENVIRONMENT`    | `Production` (sem página de exceções e com HSTS). Na m3 era `Development`, porque o Swagger só se ativava neste ambiente; com a I136 o Swagger depende de `Swagger__Enabled`                                                                                              |
+   | `Swagger__Enabled`          | `true` enquanto as contas de avaliação usarem o Swagger; sem esta variável, o Swagger não é publicado, em qualquer ambiente                                                                                                                                               |
    | `ForwardedHeaders__Enabled` | `true`. O HTTPS termina no proxy do Railway: com a opção, a API usa o IP do cliente e o esquema que o proxy acrescenta no fim de `X-Forwarded-For` e `X-Forwarded-Proto`. Sem ela, o limite de pedidos por IP conta todos os pedidos como vindos do mesmo IP (o do proxy) |
-   | `AllowedHosts` | `katch-backend-production.up.railway.app` (o domínio público do passo 8). **Sem esta variável a API responde `400` a todos os pedidos**, porque o `appsettings.json` só aceita `localhost`, `127.0.0.1` e `10.0.2.2` |
+   | `AllowedHosts`              | `katch-backend-production.up.railway.app` (o domínio público do passo 8). **Sem esta variável a API responde `400` a todos os pedidos**, porque o `appsettings.json` só aceita `localhost`, `127.0.0.1` e `10.0.2.2`                                                      |
 
    O `Dockerfile` ata a API à porta `$PORT` do Railway, por isso não é preciso definir `ASPNETCORE_URLS`.
 
    Opcionais, com os valores por omissão do README do backend (secção 15), validados no arranque (um valor inválido faz a API não arrancar):
 
-   | Variável | Por omissão | Efeito |
-   | --- | --- | --- |
-   | `Limits__MaxRequestBodyBytes` | `65536` | Corpo máximo dos pedidos fora dos carregamentos (`413`, ERR-12) |
-   | `Limits__RateLimitWindowSeconds` | `60` | Duração da janela dos limites de pedidos |
-   | `Limits__LoginPermitLimit` | `10` | Inícios de sessão por IP em cada janela |
-   | `Limits__RegistrationPermitLimit` | `10` | Registos (Candidato e Recrutador, contagem comum) por IP em cada janela |
-   | `Limits__LocationsPermitLimit` | `30` | Consultas anónimas das localidades por IP em cada janela |
-   | `Limits__UserPermitLimit` | `300` | Pedidos de cada conta autenticada em cada janela |
-   | `Limits__MaxFailedLogins` | `5` | Inícios de sessão falhados seguidos que bloqueiam a conta |
-   | `Limits__LockoutSeconds` | `60` | Duração do primeiro bloqueio; cada novo bloqueio dobra-a |
-   | `Limits__MaxLockoutSeconds` | `900` | Duração máxima de um bloqueio |
-   | `Limits__IndicatorsMaxPeriodDays` | `366` | Período máximo dos indicadores |
+   | Variável                          | Por omissão | Efeito                                                                  |
+   | --------------------------------- | ----------- | ----------------------------------------------------------------------- |
+   | `Limits__MaxRequestBodyBytes`     | `65536`     | Corpo máximo dos pedidos fora dos carregamentos (`413`, ERR-12)         |
+   | `Limits__RateLimitWindowSeconds`  | `60`        | Duração da janela dos limites de pedidos                                |
+   | `Limits__LoginPermitLimit`        | `10`        | Inícios de sessão por IP em cada janela                                 |
+   | `Limits__RegistrationPermitLimit` | `10`        | Registos (Candidato e Recrutador, contagem comum) por IP em cada janela |
+   | `Limits__LocationsPermitLimit`    | `30`        | Consultas anónimas das localidades por IP em cada janela                |
+   | `Limits__UserPermitLimit`         | `300`       | Pedidos de cada conta autenticada em cada janela                        |
+   | `Limits__MaxFailedLogins`         | `5`         | Inícios de sessão falhados seguidos que bloqueiam a conta               |
+   | `Limits__LockoutSeconds`          | `60`        | Duração do primeiro bloqueio; cada novo bloqueio dobra-a                |
+   | `Limits__MaxLockoutSeconds`       | `900`       | Duração máxima de um bloqueio                                           |
+   | `Limits__IndicatorsMaxPeriodDays` | `366`       | Período máximo dos indicadores                                          |
 
-   Em *Settings*, *Deploy*, *Healthcheck Path*, pode indicar-se `/health/ready`, para o Railway só trocar de versão quando a nova liga à base de dados.
+   Em _Settings_, _Deploy_, _Healthcheck Path_, pode indicar-se `/health/ready`, para o Railway só trocar de versão quando a nova liga à base de dados.
 
-5. **Aplicar as migrations e os dados iniciais** (antes de arrancar a API, ver o aviso do passo 7), por túnel. A migration `AddLoginSecurity` tem de ficar aplicada **antes** de a API nova arrancar: a API lê as colunas novas de `app_user` em cada pedido autenticado, e sem elas os pedidos falham. Num Railway já publicado com a m3 (10 migrations), o `dotnet ef database update` aplica só essa:
+5. **Aplicar as migrations e os dados iniciais** (antes de arrancar a API, ver o aviso do passo 7), por túnel. A migration `AddLoginSecurity` tem de ficar aplicada **antes** de a API nova arrancar: a API lê as colunas novas de `app_user` em cada pedido autenticado, e sem elas os pedidos falham. Num Railway já publicado com a m3 (10 migrations) aplica-se só essa. Na publicação de 2026-11-26 fez-se assim (guia de deployment, secção 6, passos 3 a 6), sempre com `ON_ERROR_STOP` e `lock_timeout` de 5 s:
+
+   1. Cópia de segurança (`pg_dump --format=custom`, 67 992 bytes, SHA-256 `FAECED6B2D951A2739367A25EB09C77AE7B23FDE46F8244D7758D5D49B504984`, fora dos repositórios).
+   2. Pré-verificação só de leitura: 10 migrations (última `20261024180929_AddMessageAndOperationLog`), nenhuma das 3 colunas novas, 30 contas, 18 tabelas (17 do modelo e o histórico), PostgreSQL 18.6.
+   3. SQL da migration gerado das próprias migrations e ensaiado numa transação que termina em `ROLLBACK` (dentro dela, 11 migrations e 3 colunas); numa ligação nova, a base continuava com 10 migrations e 0 colunas.
+   4. Aplicação do mesmo SQL (`BEGIN`, `COMMIT`) e confirmação numa ligação nova: 11 migrations (última `20261121195748_AddLoginSecurity`) e as colunas `failed_login_count` (`integer NOT NULL DEFAULT 0`), `locked_until` (`timestamptz` nulo) e `token_version` (`integer NOT NULL DEFAULT 0`).
+   5. Ensaio da reversão do esquema (SQL de retorno, também numa transação que termina em `ROLLBACK`): executou sem erro e as colunas continuaram na base.
 
    ```powershell
    railway connect Postgres --tunnel-only -P 55432       # noutro terminal; mantém o túnel aberto
-   $env:ConnectionStrings__Katch = "Host=127.0.0.1;Port=55432;Database=<db>;Username=<user>;Password=<palavra-passe>"
-   $env:Katch__AdminPassword = "<palavra-passe do Administrador>"   # 8+ caracteres, com letra e algarismo
    dotnet tool restore
-   dotnet ef database update --project src/Katch.Backend
-   psql -v ON_ERROR_STOP=1 -f database/02-seed-reference-data.sql
+   dotnet ef migrations script 20261024180929_AddMessageAndOperationLog 20261121195748_AddLoginSecurity --no-transactions --project src/Katch.Backend -o up.sql
+   psql -v ON_ERROR_STOP=1 -f dryrun.sql     # BEGIN; SET LOCAL lock_timeout = '5s'; \i up.sql; ...; ROLLBACK;
+   psql -v ON_ERROR_STOP=1 -f apply.sql      # BEGIN; SET LOCAL lock_timeout = '5s'; \i up.sql; COMMIT;
    psql -f database/04-verify.sql
    ```
 
-   O `03-seed-demo-data.sql` já não se aplica no Railway: as contas de demonstração partilham uma palavra-passe conhecida do grupo, e o script recusa-se a correr sem `-v demo=1`. Só serve em bases de desenvolvimento. As contas de avaliação criam-se pelos endpoints (secção 4). Uma base que já tinha os dados de demonstração da m3 mantém-nos.
+   Equivalente: `dotnet ef database update --project src/Katch.Backend` com `ConnectionStrings__Katch` apontada ao túnel (`Host=127.0.0.1;Port=55432;Database=<db>;Username=<user>;Password=<palavra-passe>`) e `Katch__AdminPassword` definida (8 ou mais caracteres, com letra e algarismo). Numa base nova (sem a m3), aplicam-se as 11 migrations por este caminho e a seguir `psql -v ON_ERROR_STOP=1 -f database/02-seed-reference-data.sql`; a base da m3 já tinha as listas pré-definidas, por isso a publicação de 2026-11-26 não as aplicou de novo.
+
+   O `03-seed-demo-data.sql` já não se aplica no Railway: as contas de demonstração partilham uma palavra-passe conhecida do grupo, e o script recusa-se a correr sem `-v demo=1`. Só serve em bases de desenvolvimento. As contas de avaliação criam-se pelos endpoints (secção 4). Uma base que já tinha os dados de demonstração da m3 mantém-nos (foi o caso: ver a verificação do `04-verify.sql` na secção 5.1).
 
    As credenciais emitidas antes da migration (sem a claim `ver`) deixam de ser aceites: todos os utilizadores iniciam sessão outra vez depois da publicação.
 
    `<db>`, `<user>` e `<palavra-passe>` lêem-se das variáveis `PGDATABASE`, `PGUSER` e `PGPASSWORD` do serviço `Postgres`. O `psql` usa as variáveis `PGHOST=127.0.0.1`, `PGPORT=55432`, `PGUSER`, `PGPASSWORD` e `PGDATABASE`.
 
-6. **Publicar a API** a partir da pasta do passo 1: `railway up --service katch-backend --ci`. Desligar o repositório GitHub do serviço (*Settings*, *Source*, *Disconnect*), para que um push não substitua esta versão.
-7. **Reiniciar a API depois das migrations** (`railway redeploy --service katch-backend -y`) se ela já estava a correr quando foram aplicadas. O Npgsql guarda em cache os tipos enumerados no arranque, e sem reinício os pedidos falham com `500` (`InvalidCastException`).
+6. **Publicar a API** a partir da pasta do passo 1: `railway up --service katch-backend --ci`. Desligar o repositório GitHub do serviço (_Settings_, _Source_, _Disconnect_), para que um push não substitua esta versão. Na publicação de 2026-11-26, as quatro variáveis do passo 4 foram definidas antes, com `railway variable set … --skip-deploys`, para haver uma só troca de versão: o envio começou às 18:32:38 UTC e o build terminou às 18:33:22 UTC.
+7. **Reiniciar a API depois das migrations** (`railway redeploy --service katch-backend -y`) se ela já estava a correr quando foram aplicadas. O Npgsql guarda em cache os tipos enumerados no arranque, e sem reinício os pedidos falham com `500` (`InvalidCastException`). Em 2026-11-26 não foi preciso: a migration só acrescentou colunas (nenhum tipo enumerado novo) e foi aplicada antes de a API nova arrancar.
 8. **Gerar o domínio público:** `railway domain --service katch-backend`.
 
 ## 4. Contas de avaliação
 
 As contas de Candidato e de Recrutador criam-se pelos endpoints de registo (não dependem dos seeds, cuja palavra-passe de demonstração é a limitação L-09 da I106). A palavra-passe de cada conta tem de cumprir o P05 (8 ou mais caracteres, com uma letra e um algarismo) e é gerada na altura; só consta de `m4-credenciais-avaliacao-v02.md` (na m3, `m3-credenciais-avaliacao-v01.md`), fora dos repositórios. Todos os dados são fictícios.
 
-| Passo | Pedido | Resultado esperado |
-| --- | --- | --- |
-| 1 | `POST /api/auth/candidates` (nome, correio, telefone de 9 algarismos, `locationId` de `GET /api/reference-lists/locations`, palavra-passe, `acceptTerms=true`) | `201` |
-| 2 | `POST /api/auth/recruiters` (correio, palavra-passe, `acceptTerms=true`) | `201` |
-| 3 | `POST /api/auth/login` do Recrutador, com `X-Client-App: web` | `200` com `token` |
-| 4 | `POST /api/recruiter/company` com o `token` (designação, NIF de 9 algarismos, setor, morada, `locationId`, contacto, responsável) | `201`; a Empresa fica pendente |
-| 5 | `POST /api/auth/login` do Administrador (`admin@katch.pt`, palavra-passe de `Katch__AdminPassword`), com `X-Client-App: web` | `200` com `token` |
-| 6 | `GET /api/admin/companies/pending` e `POST /api/admin/companies/{companyId}/approve` com o `token` do Administrador | `204`; o Recrutador passa a poder gerir vagas |
+| Passo | Pedido                                                                                                                                                         | Resultado esperado                            |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 1     | `POST /api/auth/candidates` (nome, correio, telefone de 9 algarismos, `locationId` de `GET /api/reference-lists/locations`, palavra-passe, `acceptTerms=true`) | `201`                                         |
+| 2     | `POST /api/auth/recruiters` (correio, palavra-passe, `acceptTerms=true`)                                                                                       | `201`                                         |
+| 3     | `POST /api/auth/login` do Recrutador, com `X-Client-App: web`                                                                                                  | `200` com `token`                             |
+| 4     | `POST /api/recruiter/company` com o `token` (designação, NIF de 9 algarismos, setor, morada, `locationId`, contacto, responsável)                              | `201`; a Empresa fica pendente                |
+| 5     | `POST /api/auth/login` do Administrador (`admin@katch.pt`, palavra-passe de `Katch__AdminPassword`), com `X-Client-App: web`                                   | `200` com `token`                             |
+| 6     | `GET /api/admin/companies/pending` e `POST /api/admin/companies/{companyId}/approve` com o `token` do Administrador                                            | `204`; o Recrutador passa a poder gerir vagas |
 
 O Administrador não se cria por endpoint: é a conta `admin@katch.pt` da migration `AddAdmin`, e a palavra-passe é a de `Katch__AdminPassword` no passo 5 da secção 3. A sequência completa, com os erros esperados, está no registo de verificação.
 
+Na publicação de 2026-11-26 estes passos **não foram repetidos**: a base foi atualizada, não recriada, e as contas de avaliação criadas na m3 (Candidato, Recrutador com a Empresa já aprovada e Administrador) mantiveram-se, com as mesmas palavras-passe. As migrations só puseram a zero os contadores de falhas e a versão das sessões. Os três inícios de sessão da secção 5.1 usaram essas contas. Quem refizer a base de raiz segue a tabela acima.
+
 ## 5. Verificação
 
-| O quê | Como | Resultado esperado |
-| --- | --- | --- |
-| Migrations | `select count(*), max(migration_id) from "__EFMigrationsHistory";` | 11 e `20261121195748_AddLoginSecurity` |
-| Colunas de `app_user` | `select column_name from information_schema.columns where table_name = 'app_user' and column_name in ('failed_login_count','locked_until','token_version');` | 3 linhas |
-| Esquema e dados iniciais | `database/04-verify.sql` | 17 tabelas, `existe_notification` falso, 1 Administrador, 0 resumos fora do formato. Os volumes do P18 (20 Candidatos ativos, 5 Empresas aprovadas, 2 pendentes, 50 vagas publicadas) só se cumprem numa base com os dados de demonstração, que a publicação já não aplica |
-| Vida e prontidão | `GET /health` e `GET /health/ready` | `200` com o corpo `Healthy`, sem credencial; `/health/ready` responde `503` (`Unhealthy`) sem ligação à base |
-| Correlação | Qualquer resposta | Cabeçalho `X-Correlation-Id` presente |
-| Anfitrião | Qualquer pedido ao domínio público | Resposta normal; `400` indica que `AllowedHosts` não tem o domínio |
-| Swagger | `GET /swagger/v1/swagger.json` | `200`, com 62 caminhos (como na `v0.3.0`: a I136 não altera as rotas dos controllers); `404` sem `Swagger__Enabled=true` |
-| Início de sessão | `POST /api/auth/login` com o cabeçalho `X-Client-App` | `200` com `token`; palavra-passe errada devolve `401` (`ERR-02`); mais de 10 inícios de sessão por IP num minuto devolvem `429` (`ERR-14`) com `Retry-After` |
+| O quê                    | Como                                                                                                                                                         | Resultado esperado                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migrations               | `select count(*), max(migration_id) from "__EFMigrationsHistory";`                                                                                           | 11 e `20261121195748_AddLoginSecurity`                                                                                                                                                                                                                                                                                                        |
+| Colunas de `app_user`    | `select column_name from information_schema.columns where table_name = 'app_user' and column_name in ('failed_login_count','locked_until','token_version');` | 3 linhas                                                                                                                                                                                                                                                                                                                                      |
+| Esquema e dados iniciais | `database/04-verify.sql`                                                                                                                                     | 17 tabelas, `existe_notification` falso, 1 Administrador, 0 resumos fora do formato. Os volumes do P18 (20 Candidatos ativos, 5 Empresas aprovadas, 2 pendentes, 50 vagas publicadas) só se cumprem numa base com os dados de demonstração, que a publicação já não aplica: uma base de raiz não os tem, e a base atualizada da m3 mantém-nos |
+| Vida e prontidão         | `GET /health` e `GET /health/ready`                                                                                                                          | `200` com o corpo `Healthy`, sem credencial; `/health/ready` responde `503` (`Unhealthy`) sem ligação à base                                                                                                                                                                                                                                  |
+| Correlação               | Qualquer resposta                                                                                                                                            | Cabeçalho `X-Correlation-Id` presente                                                                                                                                                                                                                                                                                                         |
+| Anfitrião                | Qualquer pedido ao domínio público                                                                                                                           | Resposta normal; `400` indica que `AllowedHosts` não tem o domínio (um cabeçalho `Host` alheio ao domínio recebe `404` «Application not found» do proxy do Railway, medido a 2026-11-26, e não chega à API)                                                                                                                                   |
+| Swagger                  | `GET /swagger/v1/swagger.json`                                                                                                                               | `200`, com 62 caminhos (como na `v0.3.0`: a I136 não altera as rotas dos controllers); `404` sem `Swagger__Enabled=true`                                                                                                                                                                                                                      |
+| Início de sessão         | `POST /api/auth/login` com o cabeçalho `X-Client-App`                                                                                                        | `200` com `token`; palavra-passe errada devolve `401` (`ERR-02`); mais de 10 inícios de sessão por IP num minuto devolvem `429` (`ERR-14`) com `Retry-After`                                                                                                                                                                                  |
 
-O registo completo dos pedidos de sucesso e de erro está em `m3-registo-verificacao-url-publico-v01.md`. O log de build e de arranque está em `m3-registo-publicacao-railway-v01.md`.
+O registo completo dos pedidos de sucesso e de erro da m4 está em `m4-registo-verificacao-url-publico-v02.md` (o da m3 é `m3-registo-verificacao-url-publico-v01.md`). O log de build e de arranque da m4 está em `m4-registo-publicacao-railway-v02.md` (o da m3 é `m3-registo-publicacao-railway-v01.md`).
+
+### 5.1. Resultado da publicação de 2026-11-26
+
+Verificações do guia de deployment (secção 7), feitas ao URL público entre as 18:35 e as 18:37 UTC. A versão anterior (m3 com o CORS da I130) foi medida às 18:13 UTC, antes de alterar o que quer que fosse, para as respostas que só a m4 dá.
+
+| Verificação                               | Resultado observado                                                                                                                                                                                                                                                                                                        | Antes (18:13 UTC)                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Publicação ativa (V-01)                   | `12fd118a-bbe5-4a95-b70b-8f448bbafdf7` em `SUCCESS`, criada às 18:32:37 UTC; a `c0d66b84` ficou `REMOVED`                                                                                                                                                                                                                  | `c0d66b84`, `SUCCESS`             |
+| Build                                     | `Dockerfile` com as imagens da m3 fixadas por _digest_; pacote enviado `sha256:f47ca44a348fc79380437769474daea62aadd2647bd3f712477502a1de9a35ac` (618 kB); imagem `sha256:89fef1f4b51fde878ef32234ea7207d01025d30f920d49c4ee6f3c38f03056f5`; `dotnet publish` sem erros                                                    | —                                 |
+| Arranque                                  | `Hosting environment: Production`; a escutar em `http://0.0.0.0:8080`; 23 linhas de registo, 0 com `fail:`, `crit:` ou exceção                                                                                                                                                                                             | —                                 |
+| `/health` (V-02) e `/health/ready` (V-03) | `200` com `Healthy` nos dois, sem credencial                                                                                                                                                                                                                                                                               | `401` nos dois                    |
+| Cabeçalhos (V-04)                         | `X-Correlation-Id`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` e `Strict-Transport-Security`                                                                                                        | sem `X-Correlation-Id`            |
+| CORS (V-05, V-06)                         | Preflight de `http://localhost:4173`: `204` com `Access-Control-Allow-Origin: http://localhost:4173`; de `https://exemplo.invalid`: `204` sem `Access-Control-Allow-Origin`; um `POST /api/auth/login` real com essa origem devolve o mesmo cabeçalho                                                                      | preflight autorizado igual (I130) |
+| Swagger (V-08)                            | `200`; 62 caminhos, 72 operações e 13 grupos (iguais aos da `v0.3.0`)                                                                                                                                                                                                                                                      | —                                 |
+| Início de sessão (V-09, V-10)             | Candidato (`mobile`), Recrutador e Administrador (`web`): `200` com `token`; as três credenciais aceites (`/api/candidate/jobs/quota` `200`, `/api/recruiter/company/status` `200` com a Empresa `APPROVED`, `/api/admin/companies/pending` `200`); a credencial do Candidato numa rota de Administrador dá `403` `ERR-06` | —                                 |
+| Erros (V-11)                              | Sem credencial `401` `ERR-01`; palavra-passe errada `401` `ERR-02`; sem `X-Client-App` `400` `ERR-10`. No fim da validação, nenhuma conta ficou com falhas de início de sessão nem bloqueada                                                                                                                               | —                                 |
+| Regra da I136 (V-12)                      | Registo com `password1`: `400` `ERR-10` no campo `password` («A palavra-passe é demasiado comum. Escolha outra.»); nenhuma conta criada                                                                                                                                                                                    | —                                 |
+| Base de dados (V-13)                      | 11 migrations (última `20261121195748_AddLoginSecurity`); 3 colunas novas em `app_user`; 17 tabelas; `existe_notification` falso; 30 contas, 0 com falhas e 0 bloqueadas                                                                                                                                                   | 10 migrations, 0 colunas novas    |
+| `database/04-verify.sql`                  | 17 tabelas; 21 Candidatos ativos, 6 Empresas aprovadas, 2 pendentes, 50 vagas publicadas e 1 Administrador; 0 resumos fora do formato                                                                                                                                                                                      | —                                 |
+
+Antes de alterar a base, a versão anterior continuou a responder com o esquema novo (`GET /api/reference-lists/locations` `200` e login de uma conta inexistente `401`, sem `500`), o que confirma que a migration não interrompe o serviço e que a reversão do código dispensa a do esquema.
 
 ## 6. Avisos do log
 
-O log de build e de arranque (`m3-registo-publicacao-railway-v01.md`) tem avisos que não afetam o funcionamento da API:
+O log de build e de arranque (`m4-registo-publicacao-railway-v02.md`; o da m3 é `m3-registo-publicacao-railway-v01.md`) tem avisos que não afetam o funcionamento da API. No arranque de 2026-11-26 apareceram os de `libgssapi_krb5`, de chaves de proteção de dados (dois) e de `HTTP_PORTS`, mais os `Pedido recusado` das verificações; os de redirecionamento HTTPS e do EF Core não apareceram nesse registo.
 
-| Aviso | Causa | Efeito |
-| --- | --- | --- |
-| `Cannot load library libgssapi_krb5.so.2` | O Npgsql tenta carregar a biblioteca de autenticação Kerberos (GSSAPI), que a imagem `aspnet` não inclui | Nenhum: a ligação à base usa palavra-passe, e a API liga-se e responde normalmente |
-| `Failed to determine the https port for redirect` | O contentor escuta só em HTTP; o HTTPS termina no Railway | Nenhum: o acesso externo é sempre por HTTPS |
-| `Storing keys in a directory ... DataProtection-Keys` | A API não configura persistência das chaves de proteção de dados | Nenhum: só usa JWT, que não depende dessas chaves |
-| `Pedido recusado: {Method} {Path} -> {StatusCode} (conta {AccountId})` | Registo de segurança da I136: as respostas `401`, `403` e `429` ficam em `Warning`, só com o método, o caminho, o estado e o identificador da conta | Nenhum: não indica falha da API (um login falhado ou um limite excedido também aparecem) |
-| `Compiling a query which loads related collections ... QuerySplittingBehavior` | Aviso do EF Core sobre consultas com várias coleções | Nenhum funcional; é do código da v0.3.0, que não se altera nesta publicação |
+| Aviso                                                                                        | Causa                                                                                                                                               | Efeito                                                                                   |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `Cannot load library libgssapi_krb5.so.2`                                                    | O Npgsql tenta carregar a biblioteca de autenticação Kerberos (GSSAPI), que a imagem `aspnet` não inclui                                            | Nenhum: a ligação à base usa palavra-passe, e a API liga-se e responde normalmente       |
+| `Failed to determine the https port for redirect`                                            | O contentor escuta só em HTTP; o HTTPS termina no Railway                                                                                           | Nenhum: o acesso externo é sempre por HTTPS                                              |
+| `Storing keys in a directory ... DataProtection-Keys` e `No XML encryptor configured`        | A API não configura persistência nem cifra das chaves de proteção de dados                                                                          | Nenhum: só usa JWT, que não depende dessas chaves                                        |
+| `Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead` | A imagem `aspnet:10.0` define `HTTP_PORTS=8080`; o `Dockerfile` arranca com `ASPNETCORE_URLS=http://0.0.0.0:${PORT:-8080}`, que tem prioridade      | Nenhum: a API escuta na porta `$PORT` do Railway (`8080` neste serviço)                  |
+| `Pedido recusado: {Method} {Path} -> {StatusCode} (conta {AccountId})`                       | Registo de segurança da I136: as respostas `401`, `403` e `429` ficam em `Warning`, só com o método, o caminho, o estado e o identificador da conta | Nenhum: não indica falha da API (um login falhado ou um limite excedido também aparecem) |
+| `Compiling a query which loads related collections ... QuerySplittingBehavior`               | Aviso do EF Core sobre consultas com várias coleções                                                                                                | Nenhum funcional; é do código da v0.3.0, que não se altera nesta publicação              |
 
 ## 7. Limitações
 
 As limitações da publicação estão em `m4-credenciais-avaliacao-v02.md`, secção 5. Com a I136, a limitação L-1 (Swagger só em `Development`) deixa de se aplicar, porque o Swagger depende de `Swagger__Enabled`. Mantêm-se os ficheiros carregados em disco local, o Administrador único, o crédito limitado do Railway e a cache dos tipos enumerados (L-2 a L-5). Acrescem os limites de pedidos e o bloqueio de início de sessão, as credenciais invalidadas pela migration `AddLoginSecurity` e o `AllowedHosts` restrito ao domínio do Railway (L-6 a L-8).
+
+## 8. Reversão
+
+A reversão está descrita no guia de deployment (`m4-guia-deployment-v01.pdf`, secção 8). Em resumo: a versão anterior é o commit `30a20416f9f7a5cc7b606b50032ec263855aca63` da `main` (árvore igual à da publicação `c0d66b84`, de 2026-11-12), publicada de novo com os passos 1, 2 e 6 e com `ASPNETCORE_ENVIRONMENT=Development`; o Railway só guarda a publicação ativa (`c0d66b84` ficou `REMOVED`), por isso a reversão é um novo envio. O esquema não se reverte normalmente, porque a versão anterior funciona com as três colunas novas; o SQL de retorno foi ensaiado a 2026-11-26 numa transação que terminou em `ROLLBACK`. A cópia de segurança anterior à publicação (SHA-256 na secção 3, passo 5) fica fora dos repositórios e apaga-se depois da avaliação.

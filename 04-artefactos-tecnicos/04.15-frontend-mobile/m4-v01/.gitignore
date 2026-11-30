@@ -1,0 +1,41 @@
+# Variáveis de ambiente locais
+.env
+.env.local
+.env.*.local
+
+# Flutter e Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.iml
+
+# Android (gerado pelo Gradle)
+android/.gradle/
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# IDE e editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.user
+*.suo
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
